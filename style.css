@@ -1,0 +1,187 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #0044cc, #ffffff);
+  color: #000;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: rgba(255, 255, 255, 0.329);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+.logo img {
+  height: 60px;
+  border-radius: 30%;
+  z-index: 1100;
+}
+
+.menu-btn {
+  font-size: 24px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.side-menu {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #003399;
+  overflow-x: hidden;
+  transition: 0.3s;
+  padding-top: 60px;
+  z-index: 1000;
+}
+
+.side-menu a {
+  padding: 12px 24px;
+  text-decoration: none;
+  font-size: 18px;
+  color: #fff;
+  display: block;
+  transition: 0.3s;
+}
+
+.side-menu a:hover {
+  background-color: #002266;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 36px;
+  cursor: pointer;
+  color: #fff;
+}
+
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 100px 20px 40px;
+}
+
+.card {
+  background-color: #fff;
+  border: 2px solid #003399;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card img {
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin: 15px 0 10px;
+}
+
+.card p {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.btn-comprar {
+  display: inline-block;
+  background: #ff073a;  /* vermelho neon */
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 0 10px #ff073a, 0 0 20px #ff073a, 0 0 30px #ff073a;
+  animation: neonRedBlink 1s infinite alternate; /* piscando sozinho */
+}
+
+@keyframes neonRedBlink {
+  0% {
+    box-shadow: 0 0 5px #ff073a, 0 0 10px #ff073a, 0 0 20px #ff073a;
+    background: #ff073a;
+    color: #fff;
+  }
+  50% {
+    box-shadow: 0 0 15px #ff073a, 0 0 30px #ff073a, 0 0 50px #ff073a;
+    background: #ff4c6a;
+    color: #fff;
+  }
+  100% {
+    box-shadow: 0 0 5px #ff073a, 0 0 10px #ff073a, 0 0 20px #ff073a;
+    background: #ff073a;
+    color: #fff;
+  }
+}
+
+/* Overlay (fundo escuro atrás do menu) */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: none; /* começa invisível */
+  z-index: 900;
+}
+
+/* Descrição do curso */
+.description-box {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 25px;
+  background: rgba(255, 7, 58, 0.1);
+  border: 2px solid #ff073a;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(255, 7, 58, 0.6);
+  font-size: 20px;
+  line-height: 1.6;
+  color: #fdfafa;
+  text-align: justify;
+  position: relative;
+  overflow: hidden;
+}
+
+.description-box::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    #ff073a,
+    #ff4c6a,
+    #ff073a,
+    #ff4c6a,
+    #ff073a
+  );
+  animation: rotateLight 8s linear infinite;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(20px);
+}
+
+@keyframes rotateLight {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
